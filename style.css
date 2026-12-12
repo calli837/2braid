@@ -1,6 +1,6 @@
 .banner {
   position: relative;
-  height: 140px;               /* the skinny part: make it smaller or larger */
+  height: 50px;               /* the skinny part: make it smaller or larger */
   overflow: hidden;            /* hides the parts of the video that don't fit */
   background: #000 url("poster.jpg") center / cover no-repeat;  /* shown while loading */
 }

@@ -1,22 +1,22 @@
-.hero {
+.banner {
   position: relative;
-  height: 60vh;
-  overflow: hidden;
+  height: 140px;               /* the skinny part: make it smaller or larger */
+  overflow: hidden;            /* hides the parts of the video that don't fit */
+  background: #000 url("poster.jpg") center / cover no-repeat;  /* shown while loading */
 }
 
-.hero video {
-  position: absolute;
-  inset: 0;
-  width: 25%;
-  height: 25%;
-  object-fit: cover; /* fills the header without stretching */
-  z-index: -1;
+.banner video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;           /* fills the strip and crops the rest */
+  object-position: center 72%; /* which slice you see: 0% = top, 100% = bottom */
 }
 
-.hero-content {
-  position: relative;
-  z-index: 1;
-  color: white;
-  text-align: center;
-  padding-top: 20vh;
+.banner::after {               /* the slight overlay */
+  content: "";
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, 0.35);   /* 0 = none, 1 = solid black */
 }
+
+@media (max-width: 700px) { .banner { height: 90px; } }
+@media (prefers-reduced-motion: reduce) { .banner video { display: none; } }

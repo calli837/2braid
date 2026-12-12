@@ -1,22 +1,26 @@
+body { margin: 0; background: #0a0b0d; color: #f1eee8; font-family: system-ui, sans-serif; }
+
 .banner {
-  position: relative;
-  height: 50px;               /* the skinny part: make it smaller or larger */
-  overflow: hidden;            /* hides the parts of the video that don't fit */
+  position: relative;          /* lets the video and overlay sit inside this box */
+  height: 140px;               /* the "skinny" part: change this number to taste */
+  overflow: hidden;            /* hide whatever part of the video doesn't fit */
   background: #000 url("poster.jpg") center / cover no-repeat;  /* shown while loading */
 }
 
 .banner video {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover;           /* fills the strip and crops the rest */
-  object-position: center 72%; /* which slice you see: 0% = top, 100% = bottom */
+  object-fit: cover;           /* fill the strip, crop the rest, never stretch */
+  object-position: center 72%; /* which slice of the video you see (0% = top, 100% = bottom) */
 }
 
 .banner::after {               /* the slight overlay */
   content: "";
   position: absolute; inset: 0;
-  background: rgba(0, 0, 0, 0.35);   /* 0 = none, 1 = solid black */
+  background: rgba(0, 0, 0, 0.35);   /* last number = strength: 0 none, 1 solid black */
 }
 
-@media (max-width: 700px) { .banner { height: 90px; } }
-@media (prefers-reduced-motion: reduce) { .banner video { display: none; } }
+main { padding: 24px 16px; }
+
+@media (max-width: 700px) { .banner { height: 90px; } }          /* slimmer on phones */
+@media (prefers-reduced-motion: reduce) { .banner video { display: none; } }  /* shows the poster instead */

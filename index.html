@@ -1,0 +1,208 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Main Webpage</title>   <!-- EDIT: the browser tab title -->
+
+  <!-- Fonts from Google Fonts (optional; the CSS has fallbacks if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+
+  <!-- Connects the looks file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== HOME VIEW: shown when the address has no #name ========== -->
+  <div id="home">
+
+    <!-- 1. EDIT: slim bar at the top -->
+    <div class="bar">
+      <div class="logo">2braid</div>
+      <p class="hint">Drag your cursor across the panels, then click one to open it.</p>
+    </div>
+
+    <!-- The video header. <header> is just a meaningful container (same as a div). -->
+    <header class="hero">
+      
+      <video id="headerVideo" autoplay muted loop playsinline preload="auto" poster="poster.jpg">
+      
+        <source src="braid waveform.mp4" type="video/mp4">
+      </video>
+
+      <!-- 1. EDIT: text sitting on top of the video -->
+      <div class="hero-inner">
+        <h1>A short intro about braids across the globe</h1>
+        <p>I will highlight a few cultures and include my own artwork based on my interest in my own relationship with braids.</p>
+      </div>
+    </header>
+
+    <!-- ========== 2. EDIT: THE PANELS (one <a class="panel"> per project) ==========
+      href="#africa"     must match data-page="africa" on the project page in part 3
+      <img src=...>      the photo. Replace the file in the images folder, or change the path
+      style="background" the colored card shown before the panel lights up
+                         (background = card color, color = text color)
+      class="wordmark"   the name on the colored card
+      class="cap"        the caption that appears when the panel lights up
+    -->
+    <nav class="strip" id="strip" aria-label="Selected work">
+
+      <a class="panel" href="#africa" aria-label="Braids: smth about it being diverse but the beginnings of recorded history">
+        <div class="layer art"><img src="images/african-braids2.png" alt="Africa:"></div>
+        <div class="layer brand" style="background:#f1ecf2;color:#111111"><span class="wordmark">Location 1</span></div>
+        <div class="cap"><b>Africa</b><span>The beginnings of recorded braids</span></div>
+      </a>
+
+      <a class="panel" href="#project-two" aria-label="Project Two: A short line about this project">
+        <div class="layer art"><img src="images/ancient-egypt2.png" alt="Ancient Egypt"></div>
+        <div class="layer brand" style="background:#adaaae;color:#111111"><span class="wordmark">Location 2</span></div>
+        <div class="cap"><b>Ancient Egypt</b><span>Braids are thought to ward off spirits.</span></div>
+      </a>
+
+      <a class="panel" href="#project-three" aria-label="Project Three: A short line about this project">
+        <div class="layer art"><img src="images/native-america2.png" alt="Native America"></div>
+        <div class="layer brand" style="background:rgb(90, 90, 91);color:#1a1204"><span class="wordmark">Location 3</span></div>
+        <div class="cap"><b>Native America</b><span>Braids are very deeply spiritual.</span></div>
+      </a>
+
+      <a class="panel" href="#project-four" aria-label="Project Four: A short line about this project">
+        <div class="layer art"><img src="images/Tibet-braid1.png" alt="Tibet"></div>
+        <div class="layer brand" style="background:rgb(41, 40, 41);color:#f4f7ee"><span class="wordmark">Location 4</span></div>
+        <div class="cap"><b>Tibet</b><span>Braids are used in religious ceremonies.</span></div>
+      </a>
+
+    </nav>
+  </div>
+
+  <!-- ========== 3. EDIT: THE PROJECT PAGES (one <main class="detail"> per project) ==========
+    These stay hidden until the matching panel is clicked.
+    data-page="africa"  must match the panel's href="#africa" in part 2
+    d-hero              the big photo at the top of the page
+    d-title / d-tag     the project name and one-line description
+    d-body              the paragraphs: one <p>...</p> per paragraph
+    facts               small label/value pairs: <div><dt>Label</dt><dd>Value</dd></div>
+    next                links at the bottom (back to all work, and on to the next project)
+  -->
+
+  <main class="detail" data-page="africa" hidden>
+    <a class="back" href="#">&larr; Homepage</a>
+    <div class="d-hero"><img src="images/african-braids1.png" alt="Braids"></div>
+    <div class="d-grid">
+      <div>
+        <h1 class="d-title">Braids in Africa</h1>
+        <p class="d-tag">One of the earliest representations of braids. </p>
+        <div class="d-body">
+          <p>A rock painting from the Sahara Desert in around 3500 BCE depicted a woman wearing cornrows.</p>
+          <p>Cornrows are one of many styles originating on this continent.</p>
+          <p>The beginnings of braids are presumed by many to have started here. The protective styles for curly and coily hairtypes began their roots here.</p>
+        </div>
+      </div>
+      <img src="images/ancient braid.jpg" style="width: 350px; height: auto;"> 
+      <dl class="facts">
+        <div><dt> <caption>Running Horned Woman, 6,000–4,000 B.C.E., pigment on rock, Tassili n’Ajjer, Algeria <a href="https://smarthistory.org/running-horned-woman-tassili-najjer-algeria/">More information on paintings like this</a></caption></dt>
+        <div><dt>Orozco, Vivian. 2026. "Woven Across Time: The Cultural Language of Braids." Lady Faire Magazine (blog), July 31, 2026. <a href="https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.">https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.</a></dt></div>
+        <div><dt>Credit to photographer</dt><dd>B&W photo by J.D. 'Okhai Ojeikere <a href="https://www.artsy.net/artist/jd-okhai-ojeikere"> https://www.artsy.net/artist/jd-okhai-ojeikere</a></dd></div>
+      </dl>
+    </div>
+    <div class="next">
+      <a href="#">&larr; Homepage</a>
+      <a href="#project-two"><small>Next Location</small>Ancient Egypt &rarr;</a>
+    </div>
+  </main>
+
+  <main class="detail" data-page="project-two" hidden>
+    <a class="back" href="#">&larr; Homepage</a>
+    <div class="d-hero"><img src="images/ancient-egypt2.png" alt="Project Two"></div>
+    <div class="d-grid">
+      <div>
+        <h1 class="d-title">Ancient Egypt</h1>
+        <p class="d-tag">Braids in Ancient Egypt were not just decorative.</p>
+        <div class="d-body">
+          <p>They held value that braiding hair would ward off evil spirits and bring good fortune. This was apparant in the upper-class and became part of their identities.</p>
+          <p>Hair braiding reflects religious values.</p>
+        </div>
+      </div>
+      <img src="images/ancient-egypt1.png" style="width: 350px; height: auto;"> 
+      <dl class="facts">
+        <div><dt>Braiding hair followed into the afterlife, and were apart of their identities there as well.</dt></div>
+        <div><dt>Orozco, Vivian. 2026. "Woven Across Time: The Cultural Language of Braids." Lady Faire Magazine (blog), July 31, 2026. <a href="https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.">https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.</a></dt></div>
+      </dl>
+    </div>
+    <div class="next">
+      <a href="#">&larr; Africa</a>
+      <a href="#project-three"><small>Next Location</small>Native America &rarr;</a>
+    </div>
+  </main>
+
+  <main class="detail" data-page="project-three" hidden>
+    <a class="back" href="#">&larr; Homepage</a>
+    <div class="d-hero"><img src="images/native-america2.png" alt="Project Three"></div>
+    <div class="d-grid">
+      <div>
+        <h1 class="d-title">Native America</h1>
+        <p class="d-tag">--</p>
+        <div class="d-body">
+          <p>Native American tribes carry deep spiritual meaning with braiding hair..</p>
+          <p>In some Plains cultures, three strands of the braid represent the body, mind and spirit. The act of braiding can also be considered mediative.</p>
+        </div>
+      </div>
+      <img src="images/native-america1.png" style="width: 350px; height: auto;"> 
+      <dl class="facts">
+        <div><dt>Orozco, Vivian. 2026. "Woven Across Time: The Cultural Language of Braids." Lady Faire Magazine (blog), July 31, 2026. <a href="https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.">https://ladyfairemagazine.com/2026/07/31/woven-across-time-the-cultural-language-of-braids/.</a></dt></div>
+      </dl>
+    </div>
+    <div class="next">
+      <a href="#">&larr; Ancient Egypt</a>
+      <a href="#project-four"><small>Next Location</small>Tibet &rarr;</a>
+    </div>
+  </main>
+
+  <main class="detail" data-page="project-four" hidden>
+    <a class="back" href="#">&larr; Homepage</a>
+    <div class="d-hero"><img src="images/Tibet-braid1.png" alt="Project Four"></div>
+    <div class="d-grid">
+      <div>
+        <h1 class="d-title">Tibet</h1>
+        <p class="d-tag">--</p>
+        <div class="d-body">
+          <p>Used as a form of commmunication and sharing traditions. In northwestern Tibet, they are known for the styl1 of 108 Braids which refrences the holy volumes of Tibetan Buddhism.</p>
+          <p>Braids are also tribute to the region itself, and once braided are then adorned with various accessories that different points in life. </p>
+        </div>
+      </div>
+      <img src="images/Tibet-braid2.png" style="width: 350px; height: auto;"> 
+      <dl class="facts">
+        <div><dt>Credit to photographer/website</dt><dd>Photographed by Kin Chan Coedel <a href="https://www.vogue.com/article/global-women-tibetan-braids"> https://www.vogue.com/article/global-women-tibetan-braids</a></dd></div>
+      </dl>
+    </div>
+    <div class="next">
+      <a href="#">&larr; Homepage</a>
+      <a href="#africa"><small>Next location</small>Africa &rarr;</a>
+    </div>
+  </main>
+
+  <!-- The small circle that follows the mouse over the panels -->
+  <div class="dot off" id="dot"></div>
+
+  <section class="gallery">
+
+<figure>
+<video src="2braid-copy.mp4" style="width: 800px; height: auto;" autoplay muted loop playsinline preload="auto"></video>
+<figcaption><b>2braid Dec 2026,</b> Part of a video I recorded of me braiding my hair. An exploration of this relationship through the action of braiding.</figcaption>
+</figure>
+
+<figure>
+<img src="Self-Portrait.jpg" style="width: 800px; height: auto;" alt="Self-Portrait">
+<figcaption><b>Self-Portrait Feb 2026,</b> With the golden ratio in the background I was exploring myself and perfection through braids</figcaption>
+</figure>
+
+
+</section>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
